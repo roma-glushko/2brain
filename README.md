@@ -1,8 +1,40 @@
 # 2brain
 
-My personal knowledge base organized by agents.
+My personal knowledge base maintained by LLM agents. Knowledge is compiled once into an interconnected Markdown wiki and continuously updated, rather than re-derived each time.
 
-The wiki must be managed as described in the [SKILL.md](.agents/wiki/SKILL.md) file.
+## Structure
+
+```
+raw/                    # Raw materials (immutable archive)
+├── articles/
+├── papers/
+├── books/
+├── notes/
+└── assets/
+wiki/                   # LLM-maintained wiki (Obsidian-compatible)
+├── index.md            # Table of contents
+├── log.md              # Operation log
+├── overview.md         # Knowledge base overview
+├── sources/            # Ingested material summaries
+├── entities/           # People, organizations, products
+├── concepts/           # Theories, methods, terminology
+├── topics/             # Analyses, comparisons
+└── solutions/          # Problem-solving experiences
+```
+
+## Usage
+
+The wiki is managed via the [llm-wiki skill](.agents/skills/llm-wiki/SKILL.md). Operations:
+
+| Command | Description |
+|---------|-------------|
+| `init` | Initialize the knowledge base |
+| `ingest` | Process new materials into the wiki |
+| `compound` | Document a problem-solving experience |
+| `query` | Answer questions from wiki content |
+| `lint` | Health check for contradictions, orphans, gaps |
+
+Put materials in `raw/`, then ask the agent to ingest them. The `wiki/` directory can be opened directly with [Obsidian](https://obsidian.md/) for graph view, search, and navigation.
 
 ## References
 

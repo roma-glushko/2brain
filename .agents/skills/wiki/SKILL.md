@@ -118,7 +118,7 @@ Adjust `raw/` subdirectories based on knowledge base topics mentioned in prior c
 ```markdown
 # Wiki Log
 
-<!-- Operation records appended here chronologically, format: ## [YYYY-MM-DD] operation | description -->
+<!-- Operation records prepended here in reverse chronological order, format: ## [YYYY-MM-DD] operation | description -->
 ```
 
 #### 4. Create overview.md
@@ -267,11 +267,51 @@ Note:
 - When new information contradicts existing content, keep both versions with clear annotations
 - Every factual claim must cite its source
 
-#### 7. Update Topic Pages (if needed)
+#### 7. Update or Create Topic Pages
+
+Topic pages live in `wiki/topics/` and synthesize knowledge **across multiple sources**. They are the connective tissue of the wiki — where patterns, tensions, and shared principles between different materials become visible.
+
+**On every ingest**, review existing topic pages and the new material to determine:
+- **Existing topic pages** that should be updated with perspectives from the new source → Append a new section citing the new source
+- **New topic pages** that should be created because the new material connects to existing sources in a meaningful way
+
+**When to create a new topic:**
+- The new source shares a theme, principle, or tension with 1+ existing sources
+- The connection is non-obvious or worth synthesizing (not just "both mention X")
+- The topic would help a reader understand the bigger picture across materials
+
+**Topic page template:**
+
+```markdown
+---
+type: topic
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+sources: [source-a, source-b]
+---
+
+# Topic Title
+
+One-line framing of what this topic explores.
+
+## Across Sources
+
+### Source A: Perspective
+- Key points from source A (Source: [[source-a]])
+
+### Source B: Perspective
+- Key points from source B (Source: [[source-b]])
+
+## Shared Principles / Key Tensions
+- What the sources agree on, where they diverge, and why
+
+## Related Concepts
+- [[concept-x]], [[concept-y]]
+```
 
 #### 8. Update index.md, overview.md
 
-#### 9. Append to log.md
+#### 9. Prepend to log.md (reverse chronological order)
 
 ```markdown
 ## [YYYY-MM-DD] ingest | Material Title
@@ -404,11 +444,22 @@ Answer questions based on Wiki content. Good answers are archived back into the 
 
 ### Workflow
 
-1. **Read index.md** to understand the full picture
-2. **Locate relevant pages** — Find the 2-5 most relevant pages (including sources, solutions)
+1. **Read index.md and overview.md** to understand the full picture (overview contains suggested queries)
+2. **Locate relevant pages** — Find the 2-5 most relevant pages (including sources, solutions, topics)
 3. **Synthesize answer** — Cite with `[[wikilink]]`, annotate sources
-4. **Archive valuable answers** — Save to `wiki/topics/` as new pages
-5. **Suggest further exploration** — Information gaps, materials that could be补充
+4. **Archive valuable answers** — Save to `wiki/topics/` as new topic pages
+5. **Update suggested queries** — Remove the query just answered from overview.md; add new questions that emerged during synthesis
+6. **Suggest further exploration** — Information gaps, materials that could supplement the answer
+
+### Maintaining Suggested Queries
+
+The `overview.md` file contains a "Suggested Queries" section — questions that span multiple sources and would produce valuable synthesis when answered. This section should be maintained:
+
+- **On ingest**: When new material is added, add 1-3 new questions that connect the new source to existing sources
+- **On query**: When a query is answered and archived as a topic, remove it from the list
+- **Organic growth**: If a query answer reveals new interesting questions, add them
+
+Suggested queries should be grouped thematically and each should name the sources it would draw from.
 
 ---
 
