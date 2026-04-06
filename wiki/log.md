@@ -2,6 +2,27 @@
 
 <!-- Operation records prepended here in reverse chronological order, format: ## [YYYY-MM-DD] operation | description -->
 
+## [2026-04-06] ingest | The OAuth 2.1 Authorization Framework
+
+- **Source**: raw/papers/The OAuth 2.1 Authorization Framework.md
+- **New pages**: 2026-04-06-oauth-2-1, oauth-2-1
+- **Updated pages**: api-design-patterns (added OAuth section), index, overview (added summary + 2 suggested queries), log
+- **Impact scope**: 2 pages created, 4 pages updated
+
+## [2026-04-06] ingest | Polski na dobry start (Polish A1 textbook)
+
+- **Source**: raw/books/Polski-na-dobry-start-podręcznik.pdf
+- **New pages**: 2026-04-06-polski-na-dobry-start, polish-a1-grammar
+- **Updated pages**: index, overview, log
+- **Impact scope**: 2 pages created, 3 pages updated
+
+## [2026-04-06] ingest | Envoy Gateway API Extensions
+
+- **Source**: raw/articles/beyond-gateway-api-introduction-to-envoy-gateway-ext.md
+- **New pages**: 2026-04-06-envoy-gateway-extensions, envoy-gateway, kubernetes-gateway-api, policy-attachment
+- **Updated pages**: api-design-patterns (added Gateway API section), index, overview (added summary + 2 suggested queries), log
+- **Impact scope**: 4 pages created, 4 pages updated
+
 ## [2026-04-06] update | Added suggested queries and updated SKILL.md query workflow
 
 - **Updated pages**: overview (added 11 suggested queries), SKILL.md (query workflow now maintains suggested queries)

@@ -8,8 +8,8 @@ created: 2026-04-06
 > This Wiki is automatically maintained by LLM. You handle topic selection and questions; the LLM handles summarization, cross-referencing, archiving, and maintenance.
 
 ## Current Status
-- Source count: 3
-- Total pages: 32 (3 sources, 3 entities, 19 concepts, 4 topics, plus index, log, overview)
+- Source count: 6
+- Total pages: 40 (6 sources, 4 entities, 23 concepts, 4 topics, plus index, log, overview)
 - Last updated: 2026-04-06
 
 ## Key Findings
@@ -22,6 +22,15 @@ Go is **simple to learn but hard to master**. A catalog of 100 common mistakes r
 
 ### Local-First Sync (Merrilin)
 Building sync for a mobile reading app is a distributed systems problem. The key insight: by restricting to **CRDTs** and **Hybrid Logical Clocks**, you can avoid consensus protocols entirely — no leader election, no two-phase commit, no distributed locking. Each device is sovereign over its own writes, and merge functions are commutative and idempotent. The two-lane architecture (P2P peer lane + server-coordinated cloud lane) uses different conflict resolution strategies because the trust models are fundamentally different. Security on the peer lane uses **mTLS with TOFU** (like SSH), and the **outbox pattern** ensures the UI never blocks on the network.
+
+### Kubernetes Gateway API Extensions (Huabing Zhao)
+The evolution from Kubernetes Ingress to Gateway API illustrates a recurring pattern: **standards are the lowest common denominator**, and the real design challenge is where to put the extension points. The Gateway API's **Policy Attachment** mechanism is an elegant answer — a stable, portable core API (Gateway, HTTPRoute) with orthogonal extension policies that controllers can define independently. Envoy Gateway uses this to collapse hundreds of lines of raw Envoy config into a few lines of policy YAML, exemplifying the "pull complexity downwards" principle.
+
+### Polish A1 (Jędryka, Buława, Mijas)
+A textbook for teaching Polish to asylum seekers, structured as a two-part course: an introductory "First Meeting" course (40h) that levels the playing field for diverse learners, followed by a thematic basic course (180h) built around 5 characters from different countries. Covers foundational grammar — 3 genders, 4 cases at A1, 3 conjugation patterns — all introduced through practical communicative situations (shopping, doctor visits, renting). Each lesson includes a "Life in Poland" cultural section.
+
+### OAuth 2.1 (Hardt, Parecki, Lodderstedt)
+OAuth 2.1 consolidates OAuth 2.0 with all subsequent security best practices. The key design: **separate authorization from authentication** via access tokens as the abstraction boundary. The 2.0→2.1 evolution removed insecure features outright (Implicit grant, password credentials) rather than patching them — a security application of "define errors out of existence." PKCE is now mandatory, making the authorization code flow secure for all client types.
 
 ## Suggested Queries
 
@@ -41,6 +50,14 @@ Questions worth exploring via the `query` command. Each would synthesize across 
 - **How do naming conventions reduce bugs?** — Ousterhout's block bug + Go's variable shadowing + Merrilin's hash-based identity
 - **What's the right unit of abstraction?** — Ousterhout says "abstractions, not features"; Go culture says small interfaces; Merrilin says "lanes, not data types"
 - **How do you keep documentation alive?** — Comments-first (Ousterhout) vs Go's godoc conventions vs Merrilin's self-documenting protocol design
+
+### Security Design
+- **How does "define errors out of existence" apply to security?** — OAuth 2.1 removing Implicit grant, Merrilin's "fail hard" on fingerprint mismatch, Unix file deletion vs Windows — compare approaches to eliminating vulnerability classes
+- **What makes a good abstraction boundary in security protocols?** — OAuth's access token, mTLS certificates, Merrilin's device fingerprints — how each hides complexity while maintaining trust
+
+### Extensibility and Standards
+- **How do you design an extensible standard without fragmenting the ecosystem?** — Gateway API's Policy Attachment vs Ingress annotations vs Go's interface-on-consumer-side — three approaches to extensibility
+- **When is an escape hatch worth the risk?** — EnvoyPatchPolicy (disabled by default) vs Go's `unsafe` package vs Ousterhout's "taking it too far" sections
 
 ### Performance
 - **When should you optimize?** — Ousterhout's "measure before modifying" + Go's pprof-first workflow — a unified decision framework
